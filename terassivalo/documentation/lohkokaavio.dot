@@ -1,0 +1,11 @@
+digraph G {
+ graph [rankdir=LR,bgcolor="white",pad="0.25",nodesep="0.36",ranksep="0.55",fontname="DejaVu Sans",label="TERASSIVALO | Järjestelmän lohkokaavio",labelloc=t,fontsize=19];
+ node [shape=box,style="rounded,filled",fillcolor="#eaf3f7",color="#55768a",fontname="DejaVu Sans",fontsize=11,margin="0.17,0.12"]; edge [fontname="DejaVu Sans",fontsize=9,color="#52677b"];
+ browser [label="Selain / frontend\nHTML, CSS, JavaScript\nOhjaus, kaavio, CSV"];
+ subgraph cluster_pi {label="Raspberry Pi 5 / tietokone";style="rounded";color="#9aadb8"; backend [label="Python HTTP -backend\nREST / portti 8080",fillcolor="#d8eee8"]; db [label="SQLite\nAsetukset + mittausdata",shape=cylinder]; backend -> db [dir=both,label="SQL"]; }
+ subgraph cluster_pico {label="Raspberry Pi Pico W";style="rounded";color="#9aadb8"; pico [label="MicroPython\nPaikallinen automatiikka\nPWM + asetusten muisti",fillcolor="#d8eee8"]; }
+ sensor [label="BH1750\nValaistusanturi"]; led [label="LED + 330 Ω\n3,3 V"];
+ browser -> backend [dir=both,label="HTTP / JSON"]; pico -> backend [dir=both,label="Wi-Fi / HTTP\n5 s välein"]; sensor -> pico [label="I²C / lux"]; pico -> led [label="PWM"];
+ ha [label="Home Assistant\nValinnainen Webpage-kortti",style="rounded,dashed",fillcolor="white"]; ha -> browser [style=dashed,label="näyttää"];
+ shelly [label="Aiempi Shelly-järjestelmä\nSäilyy erillisenä",style="rounded,dashed"]; ha -> shelly [style=dashed,label="nykyinen ohjaus"];
+}

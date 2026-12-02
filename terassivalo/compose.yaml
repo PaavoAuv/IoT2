@@ -1,0 +1,10 @@
+services:
+  terassivalo:
+    build: .
+    restart: unless-stopped
+    environment:
+      DEVICE_TOKEN: ${DEVICE_TOKEN:?Set DEVICE_TOKEN in .env}
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/data

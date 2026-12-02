@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+/data/
+/pico/config.py
+/pico/settings.json
+/pico/settings.tmp
+.env

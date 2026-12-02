@@ -1,0 +1,39 @@
+test_adaptive_pwm (test_system.ControlTests.test_adaptive_pwm) ... ok
+test_dark_bright (test_system.ControlTests.test_dark_bright) ... ok
+test_hysteresis (test_system.ControlTests.test_hysteresis) ... ok
+test_manual (test_system.ControlTests.test_manual) ... ok
+test_sensor_failure (test_system.ControlTests.test_sensor_failure) ... ok
+test_validation (test_system.ControlTests.test_validation) ... ok
+test_bad_payload (test_system.HTTPTests.test_bad_payload) ... 127.0.0.1 - - [01/Dec/2026 17:03:35] "POST /api/settings HTTP/1.1" 400 -
+127.0.0.1 - - [01/Dec/2026 17:03:35] "POST /api/device HTTP/1.1" 400 -
+127.0.0.1 - - [01/Dec/2026 17:03:35] "POST /api/device HTTP/1.1" 400 -
+ok
+test_end_to_end (test_system.HTTPTests.test_end_to_end) ... 127.0.0.1 - - [01/Dec/2026 17:03:35] "GET /api/status HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 17:03:35] "POST /api/settings HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 17:03:35] "POST /api/device HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 17:03:35] "POST /api/device HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 17:03:35] "GET /api/status HTTP/1.1" 200 -
+ok
+test_frontend (test_system.HTTPTests.test_frontend) ... 127.0.0.1 - - [01/Dec/2026 17:03:36] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 17:03:36] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 17:03:36] "GET /style.css HTTP/1.1" 200 -
+ok
+test_history_csv (test_system.HTTPTests.test_history_csv) ... 127.0.0.1 - - [01/Dec/2026 17:03:36] "POST /api/device HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 17:03:36] "POST /api/device HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 17:03:36] "POST /api/device HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 17:03:36] "GET /api/history?hours=1 HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 17:03:36] "GET /api/export.csv?hours=1 HTTP/1.1" 200 -
+ok
+test_offline_retention (test_system.HTTPTests.test_offline_retention) ... 127.0.0.1 - - [01/Dec/2026 17:03:37] "POST /api/device HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 17:03:37] "POST /api/device HTTP/1.1" 200 -
+ok
+test_persistence (test_system.HTTPTests.test_persistence) ... 127.0.0.1 - - [01/Dec/2026 17:03:37] "POST /api/settings HTTP/1.1" 200 -
+127.0.0.1 - - [01/Dec/2026 17:03:37] "POST /api/device HTTP/1.1" 200 -
+ok
+test_unauthorized (test_system.HTTPTests.test_unauthorized) ... 127.0.0.1 - - [01/Dec/2026 17:03:38] "POST /api/device HTTP/1.1" 401 -
+ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.630s
+
+OK

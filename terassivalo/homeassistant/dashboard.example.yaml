@@ -1,0 +1,5 @@
+# Optional. Add a Webpage card using Home Assistant dashboard editor.
+# Replace IP. Keep the existing Shelly automation separate.
+type: iframe
+url: http://192.168.1.100:8080
+aspect_ratio: 120%
